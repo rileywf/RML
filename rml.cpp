@@ -19,6 +19,13 @@ int main() {
         case 2:
             reg[prgm[ctr+1]] += 1;
             ctr = 4*prgm[ctr+2];
+        case 3:
+            if(reg[prgm[ctr+1]] > 0) {
+                reg[prgm[ctr+1]] -= 1;
+                ctr = 4*prgm[ctr+2];
+            } else {
+                ctr = 4*prgm[ctr+3];
+            }
         }
     }
 
