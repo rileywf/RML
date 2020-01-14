@@ -9,11 +9,17 @@ int main() {
     int prgm[512];
     int reg[26];
     int ctr = 0;
-
+    //initial registers and the program
     for(int i=0; i<26; i++) {
         prgm[i] = 0;
         reg[i] = 0;
     }
-
+    while(prgm[ctr] != 1) {
+        switch(prgm[ctr]) {
+        case 2:
+            reg[prgm[ctr+1]] += 1;
+            ctr = 4*prgm[ctr+2];
+        }
+    }
 
 }
