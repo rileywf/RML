@@ -1,32 +1,30 @@
 /**
-*   Assignment 1
-*   @author Riley Weasel Fat
-*/
+ * @Author: Riley Weasel Fat <wear3740>
+ * @Date:   2020-01-16T10:51:58-07:00
+ * @Email:  riley.weaselfat@uleth.ca
+ * @Project: RML Emulator
+ * @Filename: rml.cpp
+ * @Last modified by:   wear3740
+ * @Last modified time: 2020-01-16T11:08:03-07:00
+ */
+
 #include <iostream>
 #include <string>
 
+enum cmd{HALT = 1, INC, DEB};
+
 int main() {
-    int prgm[512];
-    int reg[26];
-    int ctr = 0;
-    //initial registers and the program
-    for(int i=0; i<26; i++) {
-        prgm[i] = 0;
-        reg[i] = 0;
-    }
-    while(prgm[ctr] != 1) {
-        switch(prgm[ctr]) {
-        case 2:
-            reg[prgm[ctr+1]] += 1;
-            ctr = 4*prgm[ctr+2];
-        case 3:
-            if(reg[prgm[ctr+1]] > 0) {
-                reg[prgm[ctr+1]] -= 1;
-                ctr = 4*prgm[ctr+2];
-            } else {
-                ctr = 4*prgm[ctr+3];
-            }
-        }
-    }
+  int prgm[512];  //program length, stores everything, and cmd[] stores the locations of commands every 4 values
+  int reg[256]; //Number of registers my program uses
+  int stateLoc[128];  // stores the cmd[] command locations within prmg[512] //MAY NOT USE
+  int ctr = 0;
+
+  for(int i=0; i<256; i++) {
+    reg[i] = 0; ///Initialize registers to 0
+  }
+
+  while(prgm[ctr] != HALT) {
+
+  }
 
 }
