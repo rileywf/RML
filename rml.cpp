@@ -12,7 +12,11 @@
  #include <string>
  #include <vector>
 
-
+/*
+  HALT = 1;
+  INC = 2;
+  DEB = 3;
+*/
  int main() {
      bool complete = false;
      std::string input;
@@ -44,8 +48,10 @@
          }
      }
 
-     for(int i=0; i<prgm.size(); i++) {
-       
+     complete = false;
+     int ctr = 0;
+     while(complete != true) {
+
      }
 
  }
