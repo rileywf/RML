@@ -1,30 +1,51 @@
 /**
  * @Author: Riley Weasel Fat <wear3740>
- * @Date:   2020-01-16T10:51:58-07:00
+ * @Date:   2020-01-18T20:48:02-07:00
  * @Email:  riley.weaselfat@uleth.ca
  * @Project: RML Emulator
  * @Filename: rml.cpp
  * @Last modified by:   wear3740
- * @Last modified time: 2020-01-16T11:08:03-07:00
+ * @Last modified time: 2020-01-18T20:53:21-07:00
  */
 
-#include <iostream>
-#include <string>
+ #include <iostream>
+ #include <string>
+ #include <vector>
 
-enum cmd{HALT = 1, INC, DEB};
 
-int main() {
-  int prgm[512];  //program length, stores everything, and cmd[] stores the locations of commands every 4 values
-  int reg[256]; //Number of registers my program uses
-  int stateLoc[128];  // stores the cmd[] command locations within prmg[512] //MAY NOT USE
-  int ctr = 0;
+ int main() {
+     bool complete = false;
+     std::string input;
+     int num, num2, num3;
+     std::vector<int> prgm;
+     int reg[256]; /// MAX of 256
+     for(int i=0; i<256;i++) {
+       reg[i] = 0;    ///initialize my registers to 0;
+     }
 
-  for(int i=0; i<256; i++) {
-    reg[i] = 0; ///Initialize registers to 0
-  }
+     while(complete != true) {
+         std::cin >> input;
+         if(input == "INC") {
+             prgm.push_back(2);
+             std::cin >> num >> num2;
+             prgm.push_back(num);
+             prgm.push_back(num2);
+         }
+         if(input == "DEB") {
+             prgm.push_back(3);
+             std::cin >> num >> num2 >> num3;
+             prgm.push_back(num);
+             prgm.push_back(num2);
+             prgm.push_back(num3);
+         }
+         if(input == "HALT") {
+             prgm.push_back(1);
+             complete = true;
+         }
+     }
 
-  while(prgm[ctr] != HALT) {
+     for(int i=0; i<prgm.size(); i++) {
+       
+     }
 
-  }
-
-}
+ }
