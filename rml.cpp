@@ -29,8 +29,8 @@ int main() {
     for (int i = 0; i < 256; i++) {
         reg[i] = 0; ///initialize my registers to 0;
     }
-    reg[1] = 5;
-    reg[2] = 4;
+    reg[1] = 4;
+    reg[2] = 1;
 
     int ctr = 0;
     while (complete != true) {
@@ -59,30 +59,32 @@ int main() {
             complete = true;
         }
     }
-    // dLETE THIS LOOP, it's only there to make sure everything is loading properly
-    for (int i = 0; i < prgm.size(); i++) {
-        std::cout << prgm[i] << " ";
-    }
-    std::cout << std::endl;
-    for (int i = 0; i < lineLoc.size(); i++) {
-        std::cout << lineLoc[i] << " ";
-    }
-    std::cout << std::endl;
-
     complete = false;
     ctr = 0;
+    int maxReg = prgm[lineLoc[ctr]+1];
+    std::cout << "Register 1, Register 2\n";
+    std::cout << reg[1] << "         , " << reg[2] << std::endl;
     while (complete != true) {
-      if(prgm[lineLoc[ctr]] == 3) {
-        std::cout << "DEB" << " ";
-      }
-        if (prgm[lineLoc[ctr]] == 2) {
-          std::cout << "INC" << " ";
+        if(prgm[lineLoc[ctr]] == 3) {
+            if(reg[prgm[lineLoc[ctr]+1]] > 0) {
+            reg[prgm[lineLoc[ctr]+1]] -= 1;
+            if(prgm[lineLoc[ctr]+1]>maxReg) {
+              maxReg = prgm[lineLoc[ctr]+1];
+            }
+            ctr = prgm[lineLoc[ctr]+2] - 1;
+            std::cout << reg[1] << "         , " << reg[2] << std::endl;
+          } else {
+            ctr = prgm[lineLoc[ctr]+3]-1;
+          }
+        }
+        if(prgm[lineLoc[ctr]] == 2) {
+          reg[prgm[lineLoc[ctr]+1]] += 1;
+          ctr = prgm[lineLoc[ctr]+2] - 1;
+          std::cout << reg[1] << "         , " << reg[2] << std::endl;
         }
         if(prgm[lineLoc[ctr]] == 1) {
-          std::cout << "HALT" << std::endl;
           complete = true;
         }
-        ctr++;
     }
-
+    std::cout << "Register 3: " << reg[3] << std::endl;
 }
