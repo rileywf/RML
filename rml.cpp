@@ -22,40 +22,53 @@
      std::string input;
      int num, num2, num3;
      std::vector<int> prgm;
+     std::vector<int> lineLoc;
      int reg[256]; /// MAX of 256
      for(int i=0; i<256;i++) {
        reg[i] = 0;    ///initialize my registers to 0;
      }
-
+     int ctr = 0;
      while(complete != true) {
          std::cin >> input;
          if(input == "INC") {
              prgm.push_back(2);
+             lineLoc.push_back(ctr);
+             ctr = ctr + 3;
              std::cin >> num >> num2;
              prgm.push_back(num);
              prgm.push_back(num2);
          }
          if(input == "DEB") {
              prgm.push_back(3);
+             lineLoc.push_back(ctr);
+             ctr = ctr + 4;
              std::cin >> num >> num2 >> num3;
              prgm.push_back(num);
              prgm.push_back(num2);
              prgm.push_back(num3);
          }
          if(input == "HALT") {
+           lineLoc.push_back(ctr);
+            ctr = ctr +1;
              prgm.push_back(1);
              complete = true;
          }
      }
+     // dLETE THIS LOOP, it's only there to make sure everything is loading properly
+     for(int i=0;i<prgm.size(); i++) {
+       std::cout << prgm[i] << " ";
+     }
+     std::cout << std::endl;
+     for(int i=0; i<lineLoc.size(); i++) {
+       std::cout << lineLoc[i] << std::endl;
+     }
+     std::cout << std::endl;
 
-<<<<<<< HEAD
      complete = false;
-     int ctr = 0;
+     ctr = 0;
      while(complete != true) {
-=======
-     for(int i=0; i<prgm.size(); i++) {
->>>>>>> 3d3f76e94ceff05b500ea208142cb3360709fcd0
-
+      // if(prgm[i] == )
+      complete = true;
      }
 
  }
