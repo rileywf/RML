@@ -9,9 +9,7 @@
  */
 
 #include <iostream>
-
 #include <string>
-
 #include <vector>
 
 /*
@@ -29,8 +27,8 @@ int main() {
     for (int i = 0; i < 256; i++) {
         reg[i] = 0; ///initialize my registers to 0;
     }
-    reg[1] = 128;
-    reg[2] = 83;
+    reg[1] = 12;
+    reg[2] = 13;
 
     int ctr = 0;
     while (complete != true) {
@@ -59,14 +57,6 @@ int main() {
             complete = true;
         }
     }
-    for (int i = 0; i < prgm.size(); i++) {
-        std::cout << prgm[i] << " ";
-    }
-    std::cout << std::endl;
-    for (int i = 0; i < lineLoc.size(); i++) {
-        std::cout << lineLoc[i] << " ";
-    }
-    std::cout << std::endl;
     complete = false;
     ctr = 0;
     std::cout << "Register 1, Register 2\n";
