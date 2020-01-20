@@ -1,24 +1,6 @@
-/**
- * @Author: Riley Weasel Fat <wear3740>
- * @Date:   2020-01-18T20:48:02-07:00
- * @Email:  riley.weaselfat@uleth.ca
- * @Project: RML Emulator
- * @Filename: rml.cpp
- * @Last modified by:   wear3740
- * @Last modified time: 2020-01-18T20:53:21-07:00
- */
-
 #include <iostream>
-
 #include <string>
-
 #include <vector>
-
-/*
-  HALT = 1;
-  INC = 2;
-  DEB = 3;
-*/
 int main() {
     bool complete = false;
     std::string input;
@@ -29,8 +11,8 @@ int main() {
     for (int i = 0; i < 256; i++) {
         reg[i] = 0; ///initialize my registers to 0;
     }
-    reg[1] = 128;
-    reg[2] = 83;
+    reg[1] = 7;
+    reg[2] = 2;
 
     int ctr = 0;
     while (complete != true) {
@@ -59,14 +41,6 @@ int main() {
             complete = true;
         }
     }
-    for (int i = 0; i < prgm.size(); i++) {
-        std::cout << prgm[i] << " ";
-    }
-    std::cout << std::endl;
-    for (int i = 0; i < lineLoc.size(); i++) {
-        std::cout << lineLoc[i] << " ";
-    }
-    std::cout << std::endl;
     complete = false;
     ctr = 0;
     std::cout << "Register 1, Register 2\n";
@@ -87,7 +61,7 @@ int main() {
           std::cout << reg[1] << "         , " << reg[2] << std::endl;
         }
         if(prgm[lineLoc[ctr]] == 1) {
-          std::cout << "Register 3: " << reg[3] << " Register 4: "<< reg[4] <<  std::endl;
+          std::cout << "Register 3: " << reg[3] << " Register 4: "<< reg[4] <<  " Register 5: " << reg[5]<< std::endl;
           complete = true;
         }
     }

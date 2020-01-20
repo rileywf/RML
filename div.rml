@@ -1,0 +1,4 @@
+DEB 1 2 4
+DEB 2 3 4
+INC 3 1
+HALT
