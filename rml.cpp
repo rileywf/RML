@@ -11,7 +11,7 @@ int main() {
     for (int i = 0; i < 256; i++) {
         reg[i] = 0; ///initialize my registers to 0;
     }
-    reg[1] = 7;
+    reg[1] = 3;
     reg[2] = 2;
 
     int ctr = 0;
