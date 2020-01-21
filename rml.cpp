@@ -11,8 +11,8 @@ int main() {
     for (int i = 0; i < 256; i++) {
         reg[i] = 0; ///initialize my registers to 0;
     }
-    reg[1] = 31;
-    reg[2] = 2;
+    reg[1] = 4;
+    reg[2] = 1;
 
     int ctr = 0;
     while (complete != true) {
