@@ -5,6 +5,7 @@
 int main() {
     bool complete = false;
     std::string input;
+    int number;
     int num, num2, num3;
     std::vector < int > prgm;
     std::vector < int > lineLoc;
@@ -14,7 +15,6 @@ int main() {
     }
     reg[1] = 31;
     reg[2] = 2;
-
     int ctr = 0;
     while (complete != true) {
         std::cin >> input;
