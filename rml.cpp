@@ -1,9 +1,11 @@
+
 #include <iostream>
 #include <string>
 #include <vector>
 int main() {
     bool complete = false;
     std::string input;
+    int number;
     int num, num2, num3;
     std::vector < int > prgm;
     std::vector < int > lineLoc;
@@ -11,9 +13,14 @@ int main() {
     for (int i = 0; i < 256; i++) {
         reg[i] = 0; ///initialize my registers to 0;
     }
+<<<<<<< HEAD
     reg[1] = 4;
     reg[2] = 1;
 
+=======
+    reg[1] = 31;
+    reg[2] = 2;
+>>>>>>> 8c1d7241f59aa9b9ad51f3bbf1cd4d65783622df
     int ctr = 0;
     while (complete != true) {
         std::cin >> input;
