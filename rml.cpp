@@ -11,7 +11,7 @@ int main() {
     for (int i = 0; i < 256; i++) {
         reg[i] = 0; ///initialize my registers to 0;
     }
-    reg[1] = 3;
+    reg[1] = 31;
     reg[2] = 2;
 
     int ctr = 0;
@@ -61,7 +61,7 @@ int main() {
           std::cout << reg[1] << "         , " << reg[2] << std::endl;
         }
         if(prgm[lineLoc[ctr]] == 1) {
-          std::cout << "Register 3: " << reg[3] << " Register 4: "<< reg[4] <<  " Register 5: " << reg[5]<< std::endl;
+          std::cout << "register 0: " << reg[0] << " Register 3: " << reg[3] << " Register 4: "<< reg[4] <<  " Register 5: " << reg[5]<< std::endl;
           complete = true;
         }
     }
